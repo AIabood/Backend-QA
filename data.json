@@ -1,0 +1,62 @@
+{
+    "users": [
+        {
+            "id": "1774555559585",
+            "name": "abood",
+            "email": "abood@test.com",
+            "password": "654321"
+        },
+        {
+            "id": "1774557044691",
+            "name": "Ahmed",
+            "email": "Ahmed@test.com",
+            "password": "9088331"
+        },
+        {
+            "id": "1774557113502",
+            "name": "test",
+            "email": "test@test.com",
+            "password": "8792632"
+        }
+    ],
+    "products": [
+        {
+            "id": "1774555926467",
+            "name": "Phone",
+            "price": 500,
+            "stock": 10
+        },
+        {
+            "id": "1774556267818",
+            "name": "Tablet",
+            "price": 640,
+            "stock": 7
+        }
+    ],
+    "orders": [
+        {
+            "id": "1774556625794",
+            "userId": "1774554595051",
+            "productId": "1774556267818",
+            "quantity": 2
+        },
+        {
+            "id": "1774556840448",
+            "userId": "1774554595051",
+            "productId": "1774556267818",
+            "quantity": 2
+        },
+        {
+            "id": "1774560624033",
+            "userId": "1774554595051",
+            "productId": "1774556267818",
+            "quantity": 2
+        },
+        {
+            "id": "1774567088518",
+            "userId": "1774554595051",
+            "productId": "1774556267818",
+            "quantity": 2
+        }
+    ]
+}
