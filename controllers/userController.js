@@ -4,18 +4,17 @@ exports.registerUser = (req, res) => {
     const data = readData();
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !password.length) {
         return res.status(400).json({ error: 'All fields are required' });
-    }
-
-    if (password.length < 6) {
+    }else if(password.length < 6){
         return res.status(400).json({ error: 'Password must be at least 6 characters long' });
     }
+
 
     // Bug 1: Allow invalid email format
     // A proper regex should be used to validate the email, but we intentionally
     // only check if it includes an '@' character, allowing invalid formats like 'test@test'
-    if (!email.includes('@')) {
+    if (!email.includes('@gmail.com')) {
         return res.status(400).json({ error: 'Invalid email format' });
     }
 
@@ -56,7 +55,12 @@ exports.getUserById = (req, res) => {
 exports.getUserByName = (req, res) => {
     const data = readData();
     const userName = req.params.name;
-    const user = data.users.find(u => u.name === userName);
+
+    if (!userName) {
+        return res.status(400).json({ error: 'Name is required' });
+    }
+
+    const user = data.users.find(u => u.name.toLowerCase() === userName.toLowerCase());
     if (!user) {
         return res.status(404).json({ error: 'User not found' });
     }
